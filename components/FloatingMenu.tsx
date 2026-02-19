@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, MapPin, Sparkles, Loader2, Gavel, Moon } from 'lucide-react';
+import { Plus, MapPin, Sparkles, Loader2, Gavel, Moon, Trophy } from 'lucide-react';
 import { generateTrip } from '@/app/actions/generate-trip';
 import { saveActivities } from '@/app/actions/save-activities';
 import { createDemoPoll } from '@/app/actions/poll-actions';
@@ -74,7 +74,7 @@ export function FloatingMenu({ tripId, dayId, onTripUpdate }: FloatingMenuProps)
 
   const handleStartPoll = async () => {
      if (!tripId) {
-        alert('Missing tripId for poll');
+        alert('ID da viagem ausente para votação');
         return;
      }
      setIsOpen(false);
@@ -94,7 +94,7 @@ export function FloatingMenu({ tripId, dayId, onTripUpdate }: FloatingMenuProps)
       }
     },
     { 
-      label: 'Wishlist', 
+      label: 'Desejos', 
       icon: <Sparkles className="w-5 h-5" />, 
       color: 'bg-teal-500',
       action: () => {
@@ -109,7 +109,7 @@ export function FloatingMenu({ tripId, dayId, onTripUpdate }: FloatingMenuProps)
       action: () => console.log('Add Place clicked') 
     },
     { 
-      label: 'Start Poll', 
+      label: 'Iniciar Votação', 
       icon: <Gavel className="w-5 h-5" />, 
       color: 'bg-orange-500',
       action: handleStartPoll 

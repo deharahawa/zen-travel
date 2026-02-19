@@ -68,11 +68,10 @@ export function WishlistDrawer({ tripId, isOpen, onOpenChange }: { tripId: strin
         <Drawer.Content className="bg-slate-900 border-t border-purple-500/20 flex flex-col rounded-t-[32px] mt-24 fixed bottom-0 left-0 right-0 h-[85vh] z-50 focus:outline-none shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
           
           <div className="mx-auto w-16 h-1.5 flex-shrink-0 rounded-full bg-slate-700 mt-4 mb-6" />
-          
-          <div className="p-6 flex-1 flex flex-col min-h-0">
+                    <div className="p-6 flex-1 flex flex-col min-h-0">
             <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
                <Sparkles className="w-6 h-6 text-purple-400" />
-               Smart Wishlist
+               Lista de Desejos
             </h2>
 
             {/* Input Form */}
@@ -82,7 +81,7 @@ export function WishlistDrawer({ tripId, isOpen, onOpenChange }: { tripId: strin
                    type="text" 
                    value={inputValue}
                    onChange={(e) => setInputValue(e.target.value)}
-                   placeholder="I want to eat Ramen..." 
+                   placeholder="Quero comer Ramen..." 
                    className="flex-1 bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50"
                    onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
                  />
@@ -98,26 +97,26 @@ export function WishlistDrawer({ tripId, isOpen, onOpenChange }: { tripId: strin
               {/* Toggles */}
               <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
                  <Toggle 
-                   label="Must Do" 
+                   label="Imperdível" 
                    active={priority === 'must_do'} 
                    onClick={() => setPriority(priority === 'must_do' ? 'nice_to_have' : 'must_do')}
                    color="bg-red-500"
                  />
                  <div className="w-px bg-white/10 mx-2" />
                  <Toggle 
-                   label="Food" 
+                   label="Comida" 
                    active={type === 'food'} 
                    onClick={() => setType('food')} 
                    color="bg-orange-500"
                  />
                  <Toggle 
-                   label="Activity" 
+                   label="Atividade" 
                    active={type === 'activity'} 
                    onClick={() => setType('activity')} 
                    color="bg-blue-500"
                  />
                  <Toggle 
-                   label="Chill" 
+                   label="Relaxar" 
                    active={type === 'chill'} 
                    onClick={() => setType('chill')} 
                    color="bg-teal-500"
@@ -131,7 +130,7 @@ export function WishlistDrawer({ tripId, isOpen, onOpenChange }: { tripId: strin
                  {wishes.length === 0 ? (
                    <div className="text-center text-slate-500 py-10 flex flex-col items-center gap-3 opacity-50">
                       <Sparkles className="w-12 h-12" />
-                      <p>Wishes help the AI plan your day.<br/>Add loose ideas here!</p>
+                      <p>Desejos ajudam a IA a planejar.<br/>Adicione ideias soltas aqui!</p>
                    </div>
                  ) : (
                    wishes.map((wish) => (
@@ -150,7 +149,7 @@ export function WishlistDrawer({ tripId, isOpen, onOpenChange }: { tripId: strin
                          <div>
                             <p className="text-slate-200 font-medium">{wish.content}</p>
                             {wish.priority === 'must_do' && (
-                               <span className="text-[10px] uppercase font-bold text-red-400 tracking-wider">Must Do</span>
+                               <span className="text-[10px] uppercase font-bold text-red-400 tracking-wider">Imperdível</span>
                             )}
                          </div>
                        </div>

@@ -70,7 +70,7 @@ export function ReviewModal({ isOpen, onClose, activityTitle, onSubmit }: Review
 
           {/* Header */}
           <div className="px-6 pb-2 text-center space-y-1 shrink-0">
-             <Drawer.Title className="text-xl font-serif text-white">How was it?</Drawer.Title>
+             <Drawer.Title className="text-xl font-serif text-white">Como foi?</Drawer.Title>
              <Drawer.Description className="text-sm text-slate-400 line-clamp-1">{activityTitle}</Drawer.Description>
           </div>
 
@@ -104,7 +104,7 @@ export function ReviewModal({ isOpen, onClose, activityTitle, onSubmit }: Review
                 </div>
                 <div className="flex-1">
                    <label className="text-[10px] uppercase tracking-wider text-slate-500 font-bold block mb-0.5">
-                     Total Spent (JPY)
+                     Total Gasto (JPY)
                    </label>
                    <input
                      type="number"
@@ -124,10 +124,10 @@ export function ReviewModal({ isOpen, onClose, activityTitle, onSubmit }: Review
                     </div>
                     <div className="flex-1 overflow-hidden">
                        <div className="text-[10px] uppercase tracking-wider text-slate-500 font-bold mb-0.5">
-                         Add Photo
+                         Adicionar Foto
                        </div>
                        <div className="text-xs text-slate-400 truncate">
-                          {photo ? photo.name : 'Tap to upload'}
+                          {photo ? photo.name : 'Toque para enviar'}
                        </div>
                     </div>
                     <input 
@@ -150,7 +150,7 @@ export function ReviewModal({ isOpen, onClose, activityTitle, onSubmit }: Review
                  <textarea
                    value={notes}
                    onChange={(e) => setNotes(e.target.value)}
-                   placeholder="Main highlights, vibe check..."
+                   placeholder="Destaques, vibe, notas..."
                    className="w-full h-full bg-transparent border-none text-white text-base placeholder:text-slate-700 focus:ring-0 p-0 resize-none"
                  />
               </div>

@@ -11,7 +11,7 @@ export async function createDemoPoll(tripId: string) {
     .from('polls')
     .insert({
       trip_id: tripId,
-      question: 'Dinner Plans? 🍣🍕',
+      question: 'Onde devemos jantar hoje? 🍣🍕',
       status: 'open',
     })
     .select()
@@ -19,7 +19,7 @@ export async function createDemoPoll(tripId: string) {
 
   if (pollError || !poll) {
     console.error('Error creating poll:', pollError);
-    return { error: 'Failed' };
+    return { error: 'Falha ao criar votação' };
   }
 
   // 2. Create Options
@@ -27,8 +27,8 @@ export async function createDemoPoll(tripId: string) {
     .from('poll_options')
     .insert([
       { poll_id: poll.id, text: 'Sushi (Omakase)' },
-      { poll_id: poll.id, text: 'Izakaya Street Food' },
-      { poll_id: poll.id, text: 'Convenience Store (Konbini)' },
+      { poll_id: poll.id, text: 'Rua de Izakayas 🍢' },
+      { poll_id: poll.id, text: 'Konbini (Loja de Conveniência) 🍙' },
     ]);
 
   if (optError) {
@@ -54,7 +54,7 @@ export async function submitVote(pollId: string, optionId: string, userIdentifie
     .single();
 
   if (existing) {
-    return { error: 'Already voted' };
+    return { error: 'Você já votou!' };
   }
 
   await supabase.from('votes').insert({

@@ -8,19 +8,19 @@ export async function saveActivities(activities: ActivityInsert[]) {
   console.log(`💾 [saveActivities] Saving ${activities.length} activities...`);
 
   if (!activities.length) {
-    return { success: false, error: 'No activities to save.' };
+    return { success: false, error: 'Nenhuma atividade para salvar.' };
   }
 
   // Validate day_id for all
   const isValid = activities.every(a => a.day_id);
   if (!isValid) {
-    return { success: false, error: 'Missing day_id in some activities.' };
+    return { success: false, error: 'Erro: Dia não identificado.' };
   }
 
   try {
     const { error } = await supabase
       .from('activities')
-      // @ts-ignore
+      // @ts-expect-error - Supabase types mismatch for bulk insert
       .insert(activities);
 
     if (error) {
@@ -34,7 +34,7 @@ export async function saveActivities(activities: ActivityInsert[]) {
   } catch (error) {
     return { 
       success: false, 
-      error: error instanceof Error ? error.message : 'Unknown error saving activities' 
+      error: error instanceof Error ? error.message : 'Erro desconhecido ao salvar' 
     };
   }
 }

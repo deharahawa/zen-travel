@@ -78,7 +78,22 @@ export function NightConciergeWizard({ tripId, isOpen, onClose }: NightConcierge
              </div>
              <div>
                <h2 className="text-xl font-bold">Night Concierge</h2>
-               <p className="text-xs text-indigo-300">Planning for Tomorrow</p>
+               <p className="text-xs text-indigo-300">Planejando para Amanhã</p>
+             </div>
+          </div>
+        </div>
+// ... (middle content skipped by replace_file_content logic if not targeted, but here I am targeting start/end. Wait, I should do multiple replace calls or use multi-replace if non-contiguous. I will use multi-replace for cleanliness next time. For now I must use separate calls if I can't encompass all.
+// Actually, I can TARGET the header separately from the footer.
+// Let's just target the header first).
+
+        <div className="bg-gradient-to-r from-indigo-900 to-slate-900 p-6 border-b border-white/10">
+          <div className="flex items-center gap-3">
+             <div className="w-10 h-10 rounded-full bg-indigo-500/20 flex items-center justify-center border border-indigo-500/50">
+               <Moon className="w-5 h-5 text-indigo-300" />
+             </div>
+             <div>
+               <h2 className="text-xl font-bold">Concierge Noturno</h2>
+               <p className="text-xs text-indigo-300">Planejando para Amanhã</p>
              </div>
           </div>
         </div>
@@ -97,7 +112,7 @@ export function NightConciergeWizard({ tripId, isOpen, onClose }: NightConcierge
               >
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
-                    <label className="text-sm font-medium text-slate-300">Group Energy</label>
+                    <label className="text-sm font-medium text-slate-300">Vibe do Grupo</label>
                     <span className="text-xs font-mono text-slate-500">{fatigue[0]}%</span>
                   </div>
                   <Slider 
@@ -108,14 +123,14 @@ export function NightConciergeWizard({ tripId, isOpen, onClose }: NightConcierge
                     className="cursor-pointer"
                   />
                   <p className="text-xs text-slate-500">
-                    {fatigue[0] < 30 ? "Zombie Mode 🧟‍♂️" : fatigue[0] > 70 ? "Ready to Run 🏃‍♂️" : "Chilling 🧘‍♂️"}
+                    {fatigue[0] < 30 ? "Modo Zumbi 🧟‍♂️" : fatigue[0] > 70 ? "Pronto pra Correr 🏃‍♂️" : "Relaxado 🧘‍♂️"}
                   </p>
                 </div>
 
                 <div className="space-y-4">
                    <div className="flex justify-between items-center">
-                    <label className="text-sm font-medium text-slate-300">Wake Up Time</label>
-                    <span className="text-xs font-mono text-slate-500">{wakeTime[0]}:00 AM</span>
+                    <label className="text-sm font-medium text-slate-300">Horário de Despertar</label>
+                    <span className="text-xs font-mono text-slate-500">{wakeTime[0]}:00</span>
                   </div>
                   <Slider 
                     value={wakeTime} 
@@ -129,11 +144,11 @@ export function NightConciergeWizard({ tripId, isOpen, onClose }: NightConcierge
                 <div className="space-y-3 pt-2">
                   <Button onClick={() => handlePlan(false)} className="w-full bg-indigo-600 hover:bg-indigo-500 text-white h-12 rounded-xl text-base font-semibold shadow-lg shadow-indigo-600/20">
                     <Sparkles className="w-4 h-4 mr-2" />
-                    Generate Plan
+                    Gerar Plano
                   </Button>
                   
                   <Button onClick={() => handlePlan(true)} variant="outline" className="w-full border-dashed border-slate-700 hover:bg-slate-800 text-slate-400 h-10 rounded-xl text-xs uppercase tracking-wider">
-                    🎲 Surprise Me (Lazy Mode)
+                    🎲 Surpreenda-me (Modo Preguiça)
                   </Button>
                 </div>
 
@@ -154,8 +169,8 @@ export function NightConciergeWizard({ tripId, isOpen, onClose }: NightConcierge
                    <Sparkles className="w-16 h-16 text-indigo-400 animate-spin-slow relative z-10" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-medium text-white">Consulting the Oracle...</h3>
-                  <p className="text-sm text-slate-500 mt-2">Checking weather, fatigue, and wishlist.</p>
+                  <h3 className="text-lg font-medium text-white">Consultando o Oráculo...</h3>
+                  <p className="text-sm text-slate-500 mt-2">Verificando clima, cansaço e desejos.</p>
                 </div>
               </motion.div>
             )}
@@ -191,7 +206,7 @@ export function NightConciergeWizard({ tripId, isOpen, onClose }: NightConcierge
 
                 <div className="flex gap-3">
                    <Button variant="outline" onClick={() => setStep('vibe')} className="flex-1 border-slate-700 hover:bg-slate-800 text-slate-300">
-                     Back
+                     Voltar
                    </Button>
                    <Button onClick={handleAccept} disabled={loading} className="flex-1 bg-green-600 hover:bg-green-500 text-white relative overflow-hidden">
                       {loading ? (
@@ -199,7 +214,7 @@ export function NightConciergeWizard({ tripId, isOpen, onClose }: NightConcierge
                       ) : (
                           <>
                             <Check className="w-4 h-4 mr-2" />
-                            Accept Plan
+                            Aceitar Plano
                           </>
                       )}
                       {/* Success particle effect could go here if using a library, but simplest is just clear feedback */}
@@ -221,8 +236,8 @@ export function NightConciergeWizard({ tripId, isOpen, onClose }: NightConcierge
                         <Check className="w-10 h-10 text-green-500" />
                     </div>
                     <div className="text-center">
-                        <h3 className="text-xl font-bold text-white">Plan Confirmed!</h3>
-                        <p className="text-slate-400 text-sm">Your new itinerary is ready.</p>
+                        <h3 className="text-xl font-bold text-white">Plano Confirmado!</h3>
+                        <p className="text-slate-400 text-sm">Seu novo itinerário está pronto.</p>
                     </div>
                 </motion.div>
             )}

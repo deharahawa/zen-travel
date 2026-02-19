@@ -16,7 +16,7 @@ interface PlanParams {
 }
 
 export async function planNextDay({ tripId, fatigueLevel, wakeUpTime, weather, surpriseMe = false }: PlanParams & { surpriseMe?: boolean }) {
-  if (!process.env.GEMINI_API_KEY) return { error: 'Missing API Key' };
+  if (!process.env.GEMINI_API_KEY) return { error: 'Chave de API ausente' };
 
   try {
     // 1. Get Pending Wishes (skip if Surprise Me)
@@ -40,36 +40,37 @@ export async function planNextDay({ tripId, fatigueLevel, wakeUpTime, weather, s
     });
 
     const prompt = `
-      Act as an expert "Night Concierge" travel planner.
-      Plan a 3-activity itinerary for TOMORROW starting at ${wakeUpTime}:00 AM.
+      Atue como um "Night Concierge" especialista em viagens.
+      Planeje um itinerário de 3 atividades para AMANHÃ começando às ${wakeUpTime}:00.
       
-      CONTEXT:
-      - Location: Tokyo (assume current trip location)
-      - Fatigue Level: ${fatigueLevel}% (0=Dead, 100=Fresh).
-      - Weather: ${weather}.
-      - User Wishes:
+      CONTEXTO:
+      - Localização: Tóquio (assuma a localização atual da viagem)
+      - Nível de Cansaço: ${fatigueLevel}% (0=Exausto, 100=Novo).
+      - Clima: ${weather}.
+      - Desejos do Usuário:
       ${wishList}
-      - Mode: ${surpriseMe ? 'SURPRISE ME (Ignore wishes, find hidden gems)' : 'Standard'}
+      - Modo: ${surpriseMe ? 'SURPREENDA-ME (Ignore desejos, encontre joias escondidas)' : 'Padrão'}
 
-      RULES:
-      1. If Fatigue < 30, ignore high-energy wishes (walking, hiking). Suggest easy chill spots (cafes, onsens, movies).
-      2. If Weather is 'rainy', prefer indoor spots.
-      3. CRITICAL: Translate generic wishes into SPECIFIC, highly-rated venues in Tokyo.
-         - Example: "Coffee" -> "Fuglen Tokyo" or "Koffee Mameya".
-         - Example: "Park" -> "Shinjuku Gyoen" or "Yoyogi".
-         - Example: "Shopping" -> "Cat Street" or "Daikanyama T-Site".
-      4. If "Surprise Me" is ON, ignore the wish list (unless it's empty anyway) and curate a unique "Local's Secret" itinerary based ONLY on the Vibe (Fatigue).
-      5. Generate exactly 3 activities: Morning, Afternoon, Evening.
-      6. ESTIMATE TRANSIT for each activity from the previous one (or from 'Tokyo Station' for the first one).
-         - Price in JPY (approx).
-         - Stations (e.g. 'Shinjuku -> Harajuku').
+      REGRAS:
+      1. Se Cansaço < 30, ignore desejos de alta energia (caminhada, trilha). Sugira lugares relaxantes (cafés, onsens, filmes).
+      2. Se o Clima for 'rainy' (chuvoso), prefira lugares fechados.
+      3. CRÍTICO: Traduza desejos genéricos para locais ESPECÍFICOS e bem avaliados em Tóquio.
+         - Exemplo: "Café" -> "Fuglen Tokyo" ou "Koffee Mameya".
+         - Exemplo: "Parque" -> "Shinjuku Gyoen" ou "Yoyogi".
+         - Exemplo: "Compras" -> "Cat Street" ou "Daikanyama T-Site".
+      4. Se "Surpreenda-me" estiver ATIVO, ignore a lista de desejos (a menos que esteja vazia) e cure um itinerário único "Segredo Local" baseado APENAS na Vibe (Cansaço).
+      5. Gere exatamente 3 atividades: Manhã, Tarde, Noite.
+      6. ESTIME O TRÂNSITO para cada atividade a partir da anterior (ou da 'Estação de Tóquio' para a primeira).
+         - Preço em JPY (aprox).
+         - Estações (ex: 'Shinjuku -> Harajuku').
+      7. Título e Descrição devem estar em PORTUGUÊS (PT-BR).
 
       OUTPUT JSON ARRAY:
       [
         {
-          "title": "String (Specific Venue Name)",
-          "description": "String (Why this fits the vibe)",
-          "location_address": "String (Area/Neighborhood)",
+          "title": "String (Nome do Local Específico)",
+          "description": "String (Por que isso combina com a vibe - EM PT-BR)",
+          "location_address": "String (Área/Bairro)",
           "ai_metadata": { 
             "tags": ["String"],
             "transit_info": {
@@ -129,6 +130,6 @@ export async function planNextDay({ tripId, fatigueLevel, wakeUpTime, weather, s
 
   } catch (e) {
     console.error('Concierge Error:', e);
-    return { error: 'Failed to generate plan: ' + (e instanceof Error ? e.message : 'Unknown') };
+    return { error: 'Falha ao gerar plano: ' + (e instanceof Error ? e.message : 'Erro Desconhecido') };
   }
 }

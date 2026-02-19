@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: {
     template: '%s | ZenTravel',
-    default: 'ZenTravel | Your Dynamic Itinerary',
+    default: 'ZenTravel | Seu Itinerário Dinâmico em Tóquio',
   },
-  description: "AI-powered, collaborative travel planner that adapts to your vibe.",
+  description: "Planejador de viagens colaborativo com IA que se adapta à sua vibe, criado para Tóquio.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -26,10 +26,10 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'ZenTravel',
-    description: 'AI-powered, collaborative travel planner that adapts to your vibe.',
+    description: 'Planejador de viagens colaborativo com IA que se adapta à sua vibe.',
     url: 'https://zen-travel.vercel.app', // Placeholder
     siteName: 'ZenTravel',
-    locale: 'en_US',
+    locale: 'pt_BR',
     type: 'website',
   },
   viewport: {

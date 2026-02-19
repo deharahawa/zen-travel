@@ -85,7 +85,7 @@ export function ActivityDrawer({ activity, isOpen, onClose, onCheckIn }: Activit
               className="flex-1 py-3.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold text-center flex items-center justify-center gap-2 shadow-lg shadow-blue-900/20 active:scale-95 transition-all"
             >
               <Navigation className="w-4 h-4" />
-              Navigate
+              Navegar
             </a>
             
             <a 
@@ -95,7 +95,7 @@ export function ActivityDrawer({ activity, isOpen, onClose, onCheckIn }: Activit
               className="flex-1 py-3.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl font-bold text-center flex items-center justify-center gap-2 border border-white/5 active:scale-95 transition-all"
             >
               <Car className="w-4 h-4" />
-              Ride
+              Uber
             </a>
 
             <button 
@@ -103,7 +103,7 @@ export function ActivityDrawer({ activity, isOpen, onClose, onCheckIn }: Activit
               className="p-3.5 rounded-xl bg-slate-800 border border-white/5 text-slate-500 hover:text-green-400 hover:border-green-500/50 transition-all group active:scale-95 flex items-center gap-2"
             >
               <Check className="w-5 h-5 group-hover:scale-110 transition-transform" />
-              {activity.completed_at && <span className="text-xs font-bold uppercase tracking-wider">Done</span>}
+              {activity.completed_at && <span className="text-xs font-bold uppercase tracking-wider">Feito</span>}
             </button>
           </div>
           
