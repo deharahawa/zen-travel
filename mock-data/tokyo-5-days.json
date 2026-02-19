@@ -1,0 +1,150 @@
+{
+  "title": "Tokyo Zen Journey",
+  "created_at": "2023-10-25T12:00:00Z",
+  "days": [
+    {
+      "date": "2023-11-01",
+      "summary": "Arrival & Shibuya Vibes",
+      "fatigue_score": 100,
+      "activities": [
+        {
+          "title": "Arrival at Narita",
+          "type": "anchor",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "location": { "lat": 35.7719, "lng": 140.3929, "address": "Narita Airport" },
+          "description": "Pick up Pocket WiFi and Suica card."
+        },
+        {
+          "title": "NEX to Shibuya",
+          "type": "transit",
+          "ai_metadata": {
+            "transit_info": {
+              "mode": "transit",
+              "duration_min": 60,
+              "price": 3000,
+              "stations": "Narita -> Shibuya"
+            }
+          }
+        },
+        {
+          "title": "Check-in at Hotel",
+          "type": "anchor",
+          "start_time": "16:30",
+          "location": { "lat": 35.6580, "lng": 139.7016, "address": "Shibuya Stream Excel Hotel" }
+        },
+        {
+          "title": "Shibuya Crossing",
+          "type": "suggestion",
+          "description": "Witness the controlled chaos.",
+          "location": { "lat": 35.6595, "lng": 139.7004, "address": "Shibuya Crossing" },
+          "ai_metadata": { "tags": ["iconic", "photo-op"] }
+        }
+      ]
+    },
+    {
+      "date": "2023-11-02",
+      "summary": "Old vs New: Asakusa & Akihabara",
+      "fatigue_score": 90,
+      "activities": [
+        {
+          "title": "Senso-ji Temple",
+          "type": "suggestion",
+          "start_time": "09:00",
+          "location": { "lat": 35.7148, "lng": 139.7967, "address": "Asakusa" },
+          "description": "Tokyo's oldest temple. Get a fortune (Omikuji)."
+        },
+        {
+          "title": "Transit to Akihabara",
+          "type": "transit",
+          "ai_metadata": {
+            "transit_info": {
+              "mode": "transit",
+              "duration_min": 15,
+              "price": 170,
+              "stations": "Asakusa -> Akihabara"
+            }
+          }
+        },
+        {
+          "title": "Retro Gaming",
+          "type": "suggestion",
+          "location": { "lat": 35.6984, "lng": 139.7731, "address": "Super Potato, Akihabara" },
+          "description": "Explore 5 floors of retro games.",
+          "ai_metadata": { "tags": ["geek", "shopping"] }
+        }
+      ]
+    },
+    {
+      "date": "2023-11-03",
+      "summary": "Digital Art & Waterfront",
+      "fatigue_score": 75,
+      "activities": [
+        {
+          "title": "teamLab Planets",
+          "type": "anchor",
+          "start_time": "10:00",
+          "location": { "lat": 35.6491, "lng": 139.7898, "address": "Toyosu" },
+          "description": "Immersive digital art museum. Barefoot entry."
+        },
+        {
+          "title": "Lunch at Toyosu Market",
+          "type": "suggestion",
+          "description": "Freshest sushi in town.",
+          "ai_metadata": { "tags": ["food", "sushi"] }
+        }
+      ]
+    },
+    {
+      "date": "2023-11-04",
+      "summary": "Fashion & Zen",
+      "fatigue_score": 60,
+      "activities": [
+        {
+          "title": "Meiji Jingu",
+          "type": "suggestion",
+          "location": { "lat": 35.6764, "lng": 139.6993, "address": "Harajuku" },
+          "description": "Peaceful forest shrine in the city center."
+        },
+        {
+          "title": "Walk to Omotesando",
+          "type": "transit",
+          "ai_metadata": {
+            "transit_info": {
+              "mode": "walking",
+              "duration_min": 15,
+              "distance_km": 1.2
+            }
+          }
+        },
+        {
+          "title": "Coffee at Koffee Mameya",
+          "type": "suggestion",
+          "location": { "lat": 35.6663, "lng": 139.7114, "address": "Omotesando" },
+          "description": "The coffee sommelier experience.",
+          "ai_metadata": { "tags": ["coffee", "chill"] }
+        }
+      ]
+    },
+    {
+      "date": "2023-11-05",
+      "summary": "Deep West Tokyo",
+      "fatigue_score": 40,
+      "activities": [
+        {
+          "title": "Inokashira Park",
+          "type": "suggestion",
+          "location": { "lat": 35.6996, "lng": 139.5735, "address": "Kichijoji" },
+          "description": "Swan boats and tall trees."
+        },
+        {
+          "title": "Harmonica Yokocho",
+          "type": "suggestion",
+          "start_time": "18:00",
+          "description": "Tiny standing bars and izakayas.",
+          "ai_metadata": { "tags": ["food", "nightlife"] }
+        }
+      ]
+    }
+  ]
+}
