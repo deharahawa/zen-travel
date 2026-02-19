@@ -130,8 +130,8 @@ export default function Home() {
   const hasLiveData = !isLoading && !error && days.length > 0;
   
   // Unified display days (Real or Mock)
-  // DEMO MODE: If we have less than 2 real days, show Mock Trip so user can test navigation
-  const useMockData = !hasLiveData || days.length < 2;
+  // DEMO MODE: If we have NO real days, show Mock Trip so user can test navigation
+  const useMockData = !hasLiveData;
   const displayDays = useMockData ? MOCK_DAYS : days;
   const currentDay = displayDays[activeDayIndex];
 
@@ -183,60 +183,76 @@ export default function Home() {
        <div className="relative z-10">
          {/* ... Header ... */}
          
-         <DayHeader 
-           dayNumber={dayNumber}
-           date={dayDate} 
-           image={dayImage}
-           location="Tokyo, Japan"
-           temperature={24}
-           condition="cloudy"
-           onPrev={activeDayIndex > 0 ? () => changeDay(activeDayIndex - 1) : undefined}
-           onNext={activeDayIndex < displayDays.length - 1 ? () => changeDay(activeDayIndex + 1) : undefined}
-         />
+         {displayDays.length > 0 ? (
+           <>
+             <DayHeader 
+               dayNumber={dayNumber}
+               date={dayDate} 
+               image={dayImage}
+               location="Tokyo, Japan"
+               temperature={24}
+               condition="cloudy"
+               onPrev={activeDayIndex > 0 ? () => changeDay(activeDayIndex - 1) : undefined}
+               onNext={activeDayIndex < displayDays.length - 1 ? () => changeDay(activeDayIndex + 1) : undefined}
+             />
 
-         {/* ... Day Selector (Carousel Indicators) ... */}
-         {displayDays.length > 1 && (
-            <div className="flex gap-2 mb-6 overflow-x-auto pb-2 px-4 justify-center">
-              {displayDays.map((day: any, i: number) => (
-                <button
-                  key={day.id || i}
-                  onClick={() => changeDay(i)}
-                  className={`relative shrink-0 w-3 h-3 rounded-full transition-all ${
-                    i === activeDayIndex
-                      ? 'bg-zen-rose scale-125 shadow-[0_0_10px_rgba(255,29,141,0.5)]'
-                      : 'bg-slate-700 hover:bg-slate-500'
-                  }`}
-                >
-                    <span className="sr-only">Day {i + 1}</span>
-                </button>
-              ))}
-            </div>
+             {/* ... Day Selector (Carousel Indicators) ... */}
+             {displayDays.length > 1 && (
+                <div className="flex gap-2 mb-6 overflow-x-auto pb-2 px-4 justify-center">
+                  {displayDays.map((day: any, i: number) => (
+                    <button
+                      key={day.id || i}
+                      onClick={() => changeDay(i)}
+                      className={`relative shrink-0 w-3 h-3 rounded-full transition-all ${
+                        i === activeDayIndex
+                          ? 'bg-zen-rose scale-125 shadow-[0_0_10px_rgba(255,29,141,0.5)]'
+                          : 'bg-slate-700 hover:bg-slate-500'
+                      }`}
+                    >
+                        <span className="sr-only">Day {i + 1}</span>
+                    </button>
+                  ))}
+                </div>
+             )}
+
+             {/* Error banner */}
+             {error && (
+                <div className="mb-6 mx-4 p-3 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs text-center">
+                  ⚠ {error} — Exibindo modo de demonstração.
+                </div>
+             )}
+             
+             {/* Interactive Day View (Animation Only, No Drag) */}
+             <div className="relative min-h-[500px]">
+                <AnimatePresence initial={false} custom={direction} mode="wait">
+                    <motion.div
+                        key={activeDayIndex}
+                        custom={direction}
+                        variants={variants}
+                        initial="enter"
+                        animate="center"
+                        exit="exit"
+                        className="absolute w-full"
+                    >
+                        <DayView dayPlan={dayPlan} />
+                    </motion.div>
+                </AnimatePresence>
+             </div>
+           </>
+         ) : (
+           <div className="flex flex-col items-center justify-center min-h-[60vh] text-center p-6 space-y-6">
+              <div className="w-24 h-24 rounded-full bg-slate-800/50 flex items-center justify-center mb-4 border border-white/5">
+                 <Image src="/logo.png" width={48} height={48} alt="ZenTravel" className="opacity-50" />
+              </div>
+              <div>
+                <h2 className="text-2xl font-bold text-white mb-2">Sua Jornada Começa Aqui</h2>
+                <p className="text-slate-400 max-w-xs mx-auto">
+                  Você ainda não tem nenhum dia planejado. Use o <strong>Concierge</strong> para criar seu primeiro roteiro.
+                </p>
+              </div>
+           </div>
          )}
-
-         {/* Error banner */}
-         {error && (
-            <div className="mb-6 mx-4 p-3 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs">
-              ⚠ {error} — Showing demo data.
-            </div>
-         )}
-         
-         {/* Interactive Day View (Animation Only, No Drag) */}
-         <div className="relative min-h-[500px]">
-            <AnimatePresence initial={false} custom={direction} mode="wait">
-                <motion.div
-                    key={activeDayIndex}
-                    custom={direction}
-                    variants={variants}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    className="absolute w-full"
-                >
-                    <DayView dayPlan={dayPlan} />
-                </motion.div>
-            </AnimatePresence>
-         </div>
-
+ 
          <FloatingMenu 
             tripId={tripId || undefined} 
             dayId={currentDay?.id} 

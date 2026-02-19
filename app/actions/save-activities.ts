@@ -12,9 +12,9 @@ export async function saveActivities(activities: ActivityInsert[]) {
   }
 
   // Validate day_id for all
-  const isValid = activities.every(a => a.day_id);
+  const isValid = activities.every(a => a.day_id && !a.day_id.startsWith('mock-'));
   if (!isValid) {
-    return { success: false, error: 'Erro: Dia não identificado.' };
+    return { success: false, error: 'Erro: Não é possível salvar em modo de demonstração. (Dia Inválido)' };
   }
 
   try {
